@@ -17,6 +17,23 @@ jobs:
       - name: Tests
         run: swift test --package-path Packages/DumpCore
 
+  docs:
+    name: Doc style
+    runs-on: ubuntu-24.04
+    steps:
+      # The whole history, so check:docs finds where this branch left its base.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Doc style
+        run: npm run check:docs
+        env:
+          # A PR stacked on another is checked against that one's branch.
+          DOCS_BASE: origin/${{ github.base_ref || 'main' }}
+
   app:
     name: App build on macOS
     runs-on: macos-15

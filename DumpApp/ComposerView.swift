@@ -2,7 +2,7 @@ import DumpCore
 import SwiftUI
 
 /// The app's one screen: a text field that has the keyboard up as soon as the
-/// app opens, and a Dump button above the keyboard (`docs/specs/capture.md`).
+/// app opens, and a Dump button above the keyboard (`design/specs/capture.md`).
 struct ComposerView: View {
     @AppStorage(AppConstants.draftKey) private var draft = ""
     @FocusState private var isFocused: Bool

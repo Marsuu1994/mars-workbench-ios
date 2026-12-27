@@ -4,7 +4,7 @@
 
 > 语言约定：叙述用中文；产品名词、代码标识、Apple 的 API 名保留英文（dump entry、`Outbox`、`URLSession`、`@FocusState` …），和代码、文档一一对应。
 >
-> 这份是 iOS 这边的副本：Decision、Summary、Part 2（app）、Part 3（问题）、Part 4（iOS dev 101）。Part 1（服务端 API）留在 mars-workbench；接口本身见那边的 `design/reference.md` › Native API。实现以后，app 现在的样子以 `docs/specs/capture.md` 和代码为准，这份 spike 不再更新。
+> 这份是 iOS 这边的副本：Decision、Summary、Part 2（app）、Part 3（问题）、Part 4（iOS dev 101）。Part 1（服务端 API）留在 mars-workbench；接口本身见那边的 `design/reference.md` › Native API。实现以后，app 现在的样子以 `design/specs/capture.md` 和代码为准，这份 spike 不再更新。
 
 ## Decision · 拍板（2026-11-21）
 

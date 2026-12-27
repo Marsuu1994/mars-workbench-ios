@@ -1,0 +1,36 @@
+name: Doc growth
+
+# A doc may grow past the word budget main sets for it only with the owner's
+# approval: once the owner approves in words, the session writes "Doc growth:
+# approved by the owner" in the PR description (scripts/checkDocGrowth.mts,
+# `.claude/rules/common/doc-style.md › BUDGET-2`). Runs when the PR opens, on every
+# push to it, and when its description is edited, so adding the line turns
+# it green.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  doc-growth:
+    name: Doc growth
+    runs-on: ubuntu-latest
+    steps:
+      # The whole history, so the check finds where this branch left main.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Every doc past main's budget is approved
+        run: node scripts/checkDocGrowth.mts
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}

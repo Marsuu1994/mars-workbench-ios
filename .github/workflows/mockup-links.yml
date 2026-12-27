@@ -1,0 +1,37 @@
+name: Mockup links
+
+# Every mockup a PR adds or changes is linked from its description
+# (`.claude/rules/common/mockups.md`). Runs when the PR opens, on every push to it,
+# and when its description is edited — adding the link turns it green.
+# Runs that overlap are left to finish: each reads the PR's description as it
+# is when it runs, and cancelling one leaves a cancelled check on the PR's
+# head, which GitHub shows as a red cross even when every other run passed.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  mockup-links:
+    name: Mockup links
+    # mars-harness holds this file for the projects, and has nothing to check.
+    if: github.event.repository.name != 'mars-harness'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Every changed mockup is linked
+        run: node scripts/check-mockup-links.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

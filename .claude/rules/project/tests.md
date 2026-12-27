@@ -13,7 +13,7 @@ What only this app's tests follow. How a test is written in any project is in `.
 - **What a test asserts**: what is in the outbox's folders, what the status says and what was sent, never which private function ran.
 - **Fakes only at the edges** (`.claude/rules/project/layers.md`): `FakeSender`, `FakeTransport`, and a `sleep` that returns at once. The file system is real, in a fresh temporary directory per test.
 - **The end-to-end suite** (`EndToEndTests`) runs the real client and outbox against a running mars-workbench. It is skipped unless `DUMP_E2E_BASE_URL` is set. The session runs it when a change touches the client, the wire format or the send loop (`test/README.md › Commands`).
-- **A test names no spec item**, because the specs here have no IDs (`.claude/rules/project/specs.md`). Its name says what it proves.
+- The specs here have no IDs (`.claude/rules/project/specs.md`), so a test names no spec item. The test's name says what it proves.
 
 ## Displayed objects
 

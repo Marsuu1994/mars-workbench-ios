@@ -80,7 +80,7 @@ With a free Apple ID the app stops opening 7 days after it was installed. Press 
 
 - **In the Simulator against your local Mars Workbench**: run `npm run dev` in mars-workbench, and in `Config/Secrets.xcconfig` uncomment the two local lines (`localhost:3000`, `local-dev-token`). Run `xcodegen generate`, then ⌘R with an iPhone Simulator as the destination.
 - **Tests**: `DumpCore` holds every rule and is tested with `swift test --package-path Packages/DumpCore`, on a Mac or Linux. The app itself is checked by CI's macOS build and by using it.
-- **Rules for code and docs**: `.claude/README.md` lists them.
+- **Rules for code and docs**: `AGENTS.md` lists them.
 
 ## How it works
 

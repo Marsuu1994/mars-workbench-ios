@@ -2,7 +2,7 @@
 
 The helpers the tests share, and the commands that run them. How a test is written: `.claude/rules/common/tests.md` and `.claude/rules/project/tests.md`.
 
-The tests are in `Packages/DumpCore/Tests/DumpCoreTests/`. What they share is in `Fakes.swift` there: the fake server and transport, and the logs that record statuses and waits.
+The tests are in `Packages/DumpCore/Tests/DumpCoreTests/`. What they share is in `Fakes.swift` there: the fake server, the logs that record statuses and waits, and the helper that makes a temporary directory. The fake transport is in `DumpAPIClientTests.swift`.
 
 ## Commands
 

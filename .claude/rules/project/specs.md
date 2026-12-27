@@ -5,7 +5,7 @@ paths:
 
 # Project specs
 
-How this app's specs are written. They are flows without IDs, as the owner asked, so this file replaces `.claude/rules/common/specs.md` here. If the specs grow IDs later, they follow that file instead.
+How this app's specs are written. They are flows without IDs, so this file replaces `.claude/rules/common/specs.md` here. If the specs grow IDs later, they follow that file instead.
 
 Without IDs, no test names a spec item and there is no `check:spec`. So a change to a spec goes through none of the skills and reviewers that work by ID: `write-spec`, `implement-spec`, `spec-and-build`, `design-handoff`, `write-spec-reviewer` and `implement-spec-reviewer`. The session updates the spec in the PR that changes the behaviour.
 

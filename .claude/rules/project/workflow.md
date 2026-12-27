@@ -10,7 +10,8 @@ What every session in this app follows, beside `.claude/rules/common/workflow.md
 
 ## Spikes
 
-- **A change to what is stored on the phone or sent to the server** is a complex task too, so it starts with a spike (`.claude/rules/common/workflow.md › Spike first for complex tasks`).
+- **A new screen, or a change to what is stored on the phone or sent to the server**, is a complex task too, so it starts with a spike (`.claude/rules/common/workflow.md › Spike first for complex tasks`).
 - **A change that needs the server too** starts with the server's side in mars-workbench, which owns the API. Its spike is written there, and the iOS part is copied here.
+- For each open question in a spike, the session marks the answer it recommends.
 - **Apple's API names stay in English** in a spike, as code identifiers do.
 - **Facts that move are dated**: a price, an Apple or GitHub limit, or a version is written as of the spike's date, with where to check it.

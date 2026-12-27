@@ -1,7 +1,7 @@
 # XcodeGen's description of the Xcode project: `xcodegen generate` writes
 # Dump.xcodeproj and DumpApp/Info.plist from it. Both are generated, so git
-# ignores them; change this file, never the project in Xcode (AGENTS.md ›
-# Project file).
+# ignores them; change this file, never the project in Xcode
+# (`.claude/rules/project/code.md › Project file`).
 name: Dump
 options:
   bundleIdPrefix: com.marsuu1994.workbench

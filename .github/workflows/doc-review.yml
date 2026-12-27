@@ -1,0 +1,36 @@
+name: Doc review
+
+# A PR that changes a rule doc says in its description that doc-reviewer
+# passed it: "Doc review: PASS at <commit>", with no rule doc changed after
+# that commit (`.claude/rules/common/workflow.md › Subagents`, scripts/checkDocReview.mts). Runs when
+# the PR opens, on every push to it, and when its description is edited, so
+# adding the line turns it green.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  doc-review:
+    name: Doc review
+    runs-on: ubuntu-latest
+    steps:
+      # The whole history, so the check finds where this branch left main
+      # and the commit the description names.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: doc-reviewer passed every rule doc change
+        run: node scripts/checkDocReview.mts
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}

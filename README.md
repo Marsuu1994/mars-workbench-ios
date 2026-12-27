@@ -4,6 +4,12 @@ The native iOS side of [Mars Workbench](https://github.com/Marsuu1994/mars-workb
 
 ## Current State
 
+<!--
+How a session keeps this section:
+- It says what you can do in the app today, high level only. The detail lives in the specs and the PRs.
+- A line changes only when what it says is no longer true. A spec change not built yet, a style change or a fix leaves it as it is.
+-->
+
 ### Dump
 
 - The app opens straight into a text field with the keyboard up, and comes back to it every time you return to the app.
@@ -74,7 +80,7 @@ With a free Apple ID the app stops opening 7 days after it was installed. Press 
 
 - **In the Simulator against your local Mars Workbench**: run `npm run dev` in mars-workbench, and in `Config/Secrets.xcconfig` uncomment the two local lines (`localhost:3000`, `local-dev-token`). Run `xcodegen generate`, then ⌘R with an iPhone Simulator as the destination.
 - **Tests**: `DumpCore` holds every rule and is tested with `swift test --package-path Packages/DumpCore`, on a Mac or Linux. The app itself is checked by CI's macOS build and by using it.
-- **Rules for code and docs**: `AGENTS.md`.
+- **Rules for code and docs**: `AGENTS.md` lists them.
 
 ## How it works
 
@@ -95,7 +101,10 @@ ComposerView ──capture──▶ Outbox (DumpCore) ──save──▶ Applic
 
 ## Docs
 
-- `AGENTS.md`: the rules for working in this repository (agents and people).
+- `AGENTS.md`: what the app is, how to run it, and where the rules live.
+- `.claude/README.md`: a map of the rules, skills and agents that sessions follow.
+- `test/README.md`: the tests and their commands.
+- `reviews/README.md`: the owner's code reviews.
 - `design/specs/`: what each screen does.
 - `design/spike/`: proposals for open questions, and the decisions they led to.
 - `docs/tracker.md`: what is still open.

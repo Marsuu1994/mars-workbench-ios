@@ -60,9 +60,9 @@ Owner 想把 Dump 做成 iOS native，原话的要求：
 
 ---
 
-# Part 2 · iOS app
+## Part 2 · iOS app
 
-## 屏幕
+### 屏幕
 
 只有一屏：
 
@@ -72,14 +72,14 @@ Owner 想把 Dump 做成 iOS native，原话的要求：
 - 什么都不展示。唯一的例外可以是 toolbar 左边一个很小的「3 条待上传」，只在 outbox 不空时出现，token 错了时变成红色的「token 无效」（Q6）。
 - 从后台切回来（`scenePhase` 变成 `.active`）时重新聚焦，键盘再弹出来。
 
-## 快 · 打开时做什么、不做什么
+### 快 · 打开时做什么、不做什么
 
 - **做**：渲染那一个 `TextEditor`，聚焦。
 - **不做**：不等网络、不读 outbox、不初始化任何要花时间的东西。启动后才在后台 `Task` 里读 outbox、开始同步。
 - 验证方式：Xcode 的 Instruments › App Launch 模板测冷启动到第一帧的时间；Apple 建议的目标是 400 ms 以内，这么小的 app 应该远低于它。
 - 注意：聚焦在 `onAppear` 里设有时太早、键盘不弹，真机上要测。不行的话放到 `.task { }` 里或者等下一帧（Part 4 › 坑）。
 
-## 本地 outbox · 一个文件一条
+### 本地 outbox · 一个文件一条
 
 记下一条 = 在 `Application Support/outbox/` 里写一个 `<id>.json`：
 
@@ -99,7 +99,7 @@ Owner 想把 Dump 做成 iOS native，原话的要求：
 | B · SwiftData（Apple 的 ORM，底下是 SQLite） | 以后 native Mars Workbench 要本地存很多东西时会用到它，提前学 | 为一个队列引入 model container、schema 版本；启动时要初始化 container |
 | C · `UserDefaults` | 一行代码 | 设计上是放设置的小值，不适合当队列；整个值每次重写 |
 
-## 同步 · 什么时候送、失败了怎么办
+### 同步 · 什么时候送、失败了怎么办
 
 一个 `Outbox` actor（Swift 里自带串行化的对象，同一时刻只有一个调用在跑，见 Part 4），它的 `flush()`：
 
@@ -130,7 +130,7 @@ Owner 想把 Dump 做成 iOS native，原话的要求：
 | A · 上面这张表（推荐） | 前台随时送；切后台时多要 30 秒；之后靠 `BGAppRefreshTask` 碰运气 | 代码都在一个 `async` 函数里，好懂好测；最常见的场景（地铁里记、出站打开 app 或者下一次打开）都覆盖 | App 被划掉、又一直不打开的话，要等系统某次唤醒或你下次打开 |
 | B · Background `URLSession` | 每记一条就交给系统一个后台上传任务；系统在有网时送，app 被挂起、甚至被系统杀掉也照送，送完在后台唤醒 app 删文件 | 最接近「交给系统，一定送到」 | 只能从文件上传、走 delegate 回调而不是 `async/await`；HTTP 层的失败（`5xx`）系统不会重试，还是要自己再排；调试难。和 A 的幂等设计兼容，以后可以加 |
 
-## Token · 怎么进 app · Q4
+### Token · 怎么进 app · Q4
 
 | 选项 | 怎么做 | 好处 | 代价 |
 | --- | --- | --- | --- |
@@ -139,7 +139,7 @@ Owner 想把 Dump 做成 iOS native，原话的要求：
 
 服务端地址（`https://<你的域名>`）不是秘密，写在 Debug / Release 两个 build configuration 里：Debug 指 `http://localhost:3000`，Release 指 production。
 
-## 工程结构 · Q10、Q11
+### 工程结构 · Q10、Q11
 
 ```text
 mars-dump-ios/                 # 新 repo（名字 Q15）
@@ -158,7 +158,7 @@ mars-dump-ios/                 # 新 repo（名字 Q15）
 - **Q10 · XcodeGen 还是 Xcode 自己建工程**：Xcode 的工程文件（`.xcodeproj` 里的 `project.pbxproj`）是机器生成的，几千行，两个分支各加一个文件就会冲突，人和 agent 都很难改对。XcodeGen 用一个几十行的 `project.yml` 描述工程，`xcodegen generate` 生成 `.xcodeproj`（`.xcodeproj` 不进 git）。云端的 Claude 会话跑在 Linux 上、没有 Xcode，能可靠地改的只有 `project.yml`。推荐 XcodeGen；代价是 Mac 上要 `brew install xcodegen`，每次拉代码后跑一次 `xcodegen generate`。
 - **Q11 · 核心逻辑放进 Swift package**：outbox、编码、重试、API client 只用 Foundation，Linux 上的 Swift 工具链也能编译、跑测试。这样云端会话和 CI 的 Linux runner 都能 `swift test` 验证它，不用 Mac。网络状态（`NWPathMonitor`，Linux 没有）和 Keychain 留在 app target，用 protocol 注入进 package。推荐这样做：将来 native Mars Workbench 的 API client 也放在这个 package 里长。
 
-## 不在范围内
+### 不在范围内
 
 - 登录、多用户。
 - 读取或展示历史（PWA 里看）。
@@ -166,7 +166,7 @@ mars-dump-ios/                 # 新 repo（名字 Q15）
 - Share extension（从别的 app 分享到 Dump）、Widget、锁屏 / 控制中心按钮、Siri / 快捷指令（App Intents）：都是好的下一步，V1 先把一屏做快。
 - Android。
 
-## 以后怎么长 · 到 native Mars Workbench
+### 以后怎么长 · 到 native Mars Workbench
 
 - **认证**：iOS 上用 `supabase-swift` 做 Google 登录（`ASWebAuthenticationSession` 弹系统浏览器），拿到 Supabase 的 access token；服务端 `src/api/middleware/auth.ts` 改成和 MCP 一样用 `getClaims` 验它。接口和 app 的其余部分都不变。固定 token 到那时删掉。
 - **读接口**：board、priorities 这些页要 GET；服务端的 service 已经是「返回输入、不返回 UI model」（AGENTS.md › Server shapes inputs），iOS 和 web 拿同一份数据各自渲染。
@@ -174,7 +174,7 @@ mars-dump-ios/                 # 新 repo（名字 Q15）
 
 ---
 
-# Part 3 · 待拍板的问题
+## Part 3 · 待拍板的问题
 
 1. **Q1 · 服务端代码放哪**：A 加 `src/api/` 层（推荐），还是 B route handler 直接调 service？
 2. **Q2 · URL**：`POST /api/v1/dump-entries`（推荐），还是别的名字、不带版本号？
@@ -194,11 +194,11 @@ mars-dump-ios/                 # 新 repo（名字 Q15）
 
 ---
 
-# Part 4 · iOS app dev 101
+## Part 4 · iOS app dev 101
 
 写给熟悉 Next.js / React / TypeScript、没写过 iOS 的人。每一节先给 web 里对应的东西，再讲 iOS 的做法。
 
-## 对照表
+### 对照表
 
 | Web（你现在的 stack） | iOS |
 | --- | --- |
@@ -222,7 +222,7 @@ mars-dump-ios/                 # 新 repo（名字 Q15）
 | Vitest | Swift Testing（`@Test`、`#expect`）、XCTest |
 | Vercel 部署 | 签名 + 装到手机 / TestFlight / App Store |
 
-## Xcode 是什么、怎么用
+### Xcode 是什么、怎么用
 
 Xcode 是 Apple 唯一官方的 iOS IDE，只在 macOS 上有，从 Mac App Store 免费装（下载很大，十几 GB 起，装好后还要下载 iOS 的 Simulator runtime）。它包含：编辑器、编译器（Swift 工具链）、Simulator（在 Mac 上模拟 iPhone）、签名和装机、调试器、Instruments（性能分析）、上传 App Store / TestFlight 的工具。
 
@@ -244,7 +244,7 @@ Xcode 是 Apple 唯一官方的 iOS IDE，只在 macOS 上有，从 Mac App Stor
 - **Info.plist**：app 的配置清单，像 `manifest.json`：后台任务的 id、网络安全例外都写在这里。用 XcodeGen 的话，这些写在 `project.yml` 里，由它生成。
 - **Build configuration**：Debug 和 Release，像 `NODE_ENV`。
 
-## Swift 基础
+### Swift 基础
 
 ```swift
 let name = "dump"            // 常量，像 const
@@ -308,7 +308,7 @@ protocol TokenStore {
 
 **Swift 6 的并发检查**：编译器会在编译时检查跨线程共享的可变状态（data race），报错时通常的修法是把状态放进 actor，或者把 UI 相关的类型标成 `@MainActor`（只在主线程跑，UI 必须在主线程更新）。刚开始会觉得它很烦，它挡掉的就是 JS 单线程里不存在的那类 bug。
 
-## SwiftUI 怎么做 UI
+### SwiftUI 怎么做 UI
 
 View 是一个 struct，`body` 描述界面；state 一变，SwiftUI 重新算 `body` 并更新屏幕，和 React 的思路一样。
 
@@ -371,7 +371,7 @@ struct ComposerView: View {
 - **跨 view 共享的状态**：`@Observable class SyncStatus { var pendingCount = 0 }`，在 App 里建一个，用 `.environment(status)` 放下去，子 view 用 `@Environment(SyncStatus.self)` 取，像 React 的 Context + store。
 - **颜色和字体**：用系统语义的（`.primary`、`.secondary`、`.body`），深色模式、动态字体大小自动适配，像 daisyUI 的语义 token。
 
-## 手机上的存储
+### 手机上的存储
 
 每个 app 有自己的沙盒，看不到别的 app 的文件。几个目录：
 
@@ -403,7 +403,7 @@ try FileManager.default.removeItem(at: files[0])
 - **Keychain**：密码、token。API 是 C 风格的（`SecItemAdd`、`SecItemCopyMatching`），一般包一个二三十行的小 helper，或者用 KeychainAccess 这类库。
 - **SwiftData**：`@Model class` 声明表，`@Query` 在 view 里查，像一个和 SwiftUI 绑在一起的 Prisma。这个 app 用不到，native Mars Workbench 可能会用。
 
-## 调外部 API
+### 调外部 API
 
 ```swift
 struct CaptureRequest: Encodable { let entries: [PendingEntry] }
@@ -435,7 +435,7 @@ func post(_ batch: [PendingEntry], token: String) async throws -> SyncResult {
 - **Simulator 和真机连本地 dev server**：Simulator 和 Mac 共享网络，`localhost` 就是 Mac；真机要用 Mac 的局域网 IP，而且 `next dev` 要监听 `0.0.0.0`。
 - **Vercel 的 preview 部署默认有 Deployment Protection**（要登录 Vercel 才能访问），app 调 preview URL 会被挡；V1 只调 production。
 
-## 断网、恢复、自动重试
+### 断网、恢复、自动重试
 
 三件事合起来：**知道网回来了**、**失败了过一会儿再试**、**app 不在前台时也有机会送**。
 
@@ -486,7 +486,7 @@ try? BGTaskScheduler.shared.submit(BGAppRefreshTaskRequest(identifier: "dump.flu
 - **幂等是重试的前提**：每条带着自己的 `id`，所以任何一次重试都不会多出一条（Part 1 › 幂等）。
 - **测 `BGAppRefreshTask`**：Xcode 调试时可以在暂停的调试器里执行一条命令让系统立刻触发它，不用真等；具体命令以 Apple 文档为准。
 
-## 测试
+### 测试
 
 ```swift
 import Testing
@@ -504,7 +504,7 @@ import Testing
 - 网络用一个假的 client（实现同一个 protocol），像 Vitest 里注入一个假的 fetch；本地目录用临时目录。
 - Package 里的测试在 Mac 上 ⌘U，在 Linux 上 `swift test`。
 
-## 一些坑
+### 一些坑
 
 - **聚焦和键盘**：`@FocusState` 在 view 刚出现时设 `true`，偶尔因为 view 还没进窗口而不生效。真机上不弹的话改在 `.task { }` 里设，或者推到下一个 run loop。
 - **毫秒**：`Date()` 比毫秒细。服务端的 `createdAt` 是毫秒精度，客户端要先把 `capturedAt` 截到毫秒再存进 outbox：`Date(timeIntervalSince1970: (date.timeIntervalSince1970 * 1000).rounded(.down) / 1000)`。
@@ -512,7 +512,7 @@ import Testing
 - **主线程**：更新 UI 的 state 必须在主线程。`@Observable` 的 status 标 `@MainActor`，从 actor 里更新它时 `await MainActor.run { … }`。
 - **`.xcodeproj` 冲突**：用 XcodeGen 就没有这个问题（Q10）。
 
-## 装到手机上
+### 装到手机上
 
 **每台 Mac 只做一次**：
 
@@ -539,7 +539,7 @@ import Testing
 | Xcode Cloud | 不能 | 每月含 25 小时编译时间 |
 | 上 App Store | 不能 | 可以（这个 app 不需要） |
 
-## CI/CD
+### CI/CD
 
 **CI（每个 PR 自动检查）**：
 

@@ -1,0 +1,20 @@
+{
+  "name": "mars-workbench-ios",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "format": "swift format --in-place --recursive Packages DumpApp",
+    "format:check": "swift format lint --strict --recursive Packages DumpApp",
+    "check": "npm run format:check && npm run check:docs",
+    "check:docs": "node scripts/checkDocs.mts",
+    "check:doc-growth": "node scripts/checkDocGrowth.mts",
+    "check:doc-review": "node scripts/checkDocReview.mts",
+    "check:mockup-links": "node scripts/check-mockup-links.mjs",
+    "check:review-log": "node scripts/check-review-log.mjs",
+    "brief:doc-review": "node scripts/writeDocReviewBrief.mts",
+    "test": "swift test --package-path Packages/DumpCore"
+  }
+}

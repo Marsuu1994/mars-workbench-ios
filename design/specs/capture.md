@@ -2,7 +2,7 @@
 
 The Dump app's only screen. It exists to make writing a thought down take no time: the app opens straight into a text field with the keyboard up, an entry is saved on the phone the moment you tap Dump, and sending it to Mars Workbench happens out of sight, whenever the phone has a connection. Nothing written down is lost to a bad connection, and nothing is shown back: the entries are read on Mars Workbench's Dump page.
 
-> Decided in `design/spike/v1-dump-capture.md`. The server side is mars-workbench's `POST /api/v1/dump-entries` (its `design/reference.md` › Native API).
+> Decided in `design/spike/v1-dump-capture.md`. The server side is mars-workbench's `POST /api/v1/dump-entries` (issue #2).
 
 ## Copy
 

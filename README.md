@@ -14,7 +14,7 @@ The native iOS side of [Mars Workbench](https://github.com/Marsuu1994/mars-workb
 - Next to the Dump button, a small hint says how many entries are still waiting, or that the token is invalid. It is empty while everything is sent.
 - No history on the phone: read your entries in Mars Workbench's Dump page.
 
-What it does, flow by flow: [design/specs/capture.md](./design/specs/capture.md). Why it is built this way: [design/spike/v1-dump-capture.md](./design/spike/v1-dump-capture.md), which ends with an iOS dev primer (Xcode, Swift, SwiftUI, storage, networking, offline retries, installing on the phone).
+What it does, flow by flow: `design/specs/capture.md`. Why it is built this way: `design/spike/v1-dump-capture.md`, which ends with an iOS dev primer (Xcode, Swift, SwiftUI, storage, networking, offline retries, installing on the phone).
 
 ## Set up
 
@@ -27,7 +27,7 @@ You need a Mac. Once per Mac:
    brew install xcodegen
    ```
 
-3. In Xcode › Settings › Accounts, sign in with your Apple ID. A free Apple ID is enough; its signing lasts 7 days (below).
+3. In Xcode > Settings > Accounts, sign in with your Apple ID. A free Apple ID is enough; its signing lasts 7 days (below).
 
 Once per checkout:
 
@@ -47,7 +47,7 @@ Once per checkout:
    open Dump.xcodeproj
    ```
 
-6. Choose your signing team: select the **Dump** target › Signing & Capabilities › Team › your Personal Team. Then copy its id into `Config/Secrets.xcconfig` (`DEVELOPMENT_TEAM`), so the next `xcodegen generate` keeps it:
+6. Choose your signing team: select the **Dump** target > Signing & Capabilities > Team > your Personal Team. Then copy its id into `Config/Secrets.xcconfig` (`DEVELOPMENT_TEAM`), so the next `xcodegen generate` keeps it:
 
    ```bash
    grep -m1 DEVELOPMENT_TEAM Dump.xcodeproj/project.pbxproj
@@ -60,13 +60,13 @@ Run `xcodegen generate` again after every pull: the project is generated, not st
 Once per phone:
 
 1. Connect it to the Mac with a cable and tap **Trust** on the phone.
-2. On the phone, turn on Settings › Privacy & Security › Developer Mode (it appears once Xcode has seen the phone) and let it restart.
-3. After the first install, the phone can be reached over the same Wi-Fi, without the cable (Xcode › Window › Devices and Simulators).
+2. On the phone, turn on Settings > Privacy & Security > Developer Mode (it appears once Xcode has seen the phone) and let it restart.
+3. After the first install, the phone can be reached over the same Wi-Fi, without the cable (Xcode > Window > Devices and Simulators).
 
 Every install:
 
 1. In Xcode's toolbar, choose your iPhone as the destination and press ⌘R.
-2. The first time, the phone refuses to open an app from an untrusted developer: trust yourself in Settings › General › VPN & Device Management.
+2. The first time, the phone refuses to open an app from an untrusted developer: trust yourself in Settings > General > VPN & Device Management.
 
 With a free Apple ID the app stops opening 7 days after it was installed. Press ⌘R again to reinstall; nothing on the phone is lost, and entries still waiting are sent once it opens.
 
@@ -74,7 +74,7 @@ With a free Apple ID the app stops opening 7 days after it was installed. Press 
 
 - **In the Simulator against your local Mars Workbench**: run `npm run dev` in mars-workbench, and in `Config/Secrets.xcconfig` uncomment the two local lines (`localhost:3000`, `local-dev-token`). Run `xcodegen generate`, then ⌘R with an iPhone Simulator as the destination.
 - **Tests**: `DumpCore` holds every rule and is tested with `swift test --package-path Packages/DumpCore`, on a Mac or Linux. The app itself is checked by CI's macOS build and by using it.
-- **Rules for code and docs**: [AGENTS.md](./AGENTS.md).
+- **Rules for code and docs**: `AGENTS.md`.
 
 ## How it works
 
@@ -95,7 +95,7 @@ ComposerView ──capture──▶ Outbox (DumpCore) ──save──▶ Applic
 
 ## Docs
 
-- [AGENTS.md](./AGENTS.md): the rules for working in this repository (agents and people).
-- [design/specs/](./design/specs/README.md): what each screen does.
-- [design/spike/](./design/spike/README.md): proposals for open questions, and the decisions they led to.
-- [docs/tracker.md](./docs/tracker.md): what is still open.
+- `AGENTS.md`: the rules for working in this repository (agents and people).
+- `design/specs/`: what each screen does.
+- `design/spike/`: proposals for open questions, and the decisions they led to.
+- `docs/tracker.md`: what is still open.

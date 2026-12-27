@@ -4,7 +4,7 @@ The shared rulebook every agent session loads (Claude Code imports it through `C
 
 ## Project Overview
 
-The native iOS side of Mars Workbench. Today it is one app, **Dump**: it opens straight into a text field with the keyboard up, saves each entry on the phone first, and sends it to mars-workbench's API in the background once the phone is online. It is for the owner alone: no sign-in, one fixed token built into the app. Later it grows into the native Mars Workbench (`docs/spike/v1-dump-capture.md` › 以后怎么长).
+The native iOS side of Mars Workbench. Today it is one app, **Dump**: it opens straight into a text field with the keyboard up, saves each entry on the phone first, and sends it to mars-workbench's API in the background once the phone is online. It is for the owner alone: no sign-in, one fixed token built into the app. Later it grows into the native Mars Workbench (`design/spike/v1-dump-capture.md` › 以后怎么长).
 
 ## Tech Stack
 
@@ -39,7 +39,7 @@ docs/
 
 ### Session start
 
-- Read `docs/specs/<screen>.md` before changing what the app does, and the spike behind it when the spec isn't enough.
+- Read `design/specs/<screen>.md` before changing what the app does, and the spike behind it when the spec isn't enough.
 - A cloud session runs on Linux, with no Xcode: it can build and test `DumpCore` (`swift test`) and change `project.yml`, but not build the app. The app target is checked by CI's macOS job and on the owner's Mac. Say so in the PR when a change touches `DumpApp/` and CI's macOS job is the only build it had.
 - The Swift toolchain on Linux: download the release for the container's Ubuntu from swift.org (`/api/v1/install/releases.json` lists them) and put its `usr/bin` on `PATH`.
 
@@ -49,8 +49,8 @@ A rule that only one kind of file needs lives with that file. Read it before you
 
 | Before you edit… | Read first |
 | --- | --- |
-| a spec (`docs/specs/`) | `docs/specs/README.md` |
-| a spike (`docs/spike/`) | `docs/spike/README.md` |
+| a spec (`design/specs/`) | `design/specs/README.md` |
+| a spike (`design/spike/`) | `design/spike/README.md` |
 | `docs/tracker.md` | its Conventions section |
 
 ### Adding a rule
@@ -59,7 +59,7 @@ Every rule has one home, and everything else points to it: code taste and the ru
 
 ### Spike first for complex tasks
 
-A complex task — several PRs, a new screen, a change to what is stored on the phone or sent to the server, or a choice with real tradeoffs — starts with a spike in `docs/spike/`, not code. Lifecycle and shape: `docs/spike/README.md`. A change that needs the server too starts with the server's side in mars-workbench, which owns the API.
+A complex task — several PRs, a new screen, a change to what is stored on the phone or sent to the server, or a choice with real tradeoffs — starts with a spike in `design/spike/`, not code. Lifecycle and shape: `design/spike/README.md`. A change that needs the server too starts with the server's side in mars-workbench, which owns the API.
 
 ## Documentation Style
 

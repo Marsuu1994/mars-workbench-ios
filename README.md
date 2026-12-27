@@ -14,7 +14,7 @@ The native iOS side of [Mars Workbench](https://github.com/Marsuu1994/mars-workb
 - Next to the Dump button, a small hint says how many entries are still waiting, or that the token is invalid. It is empty while everything is sent.
 - No history on the phone: read your entries in Mars Workbench's Dump page.
 
-What it does, flow by flow: [docs/specs/capture.md](./docs/specs/capture.md). Why it is built this way: [docs/spike/v1-dump-capture.md](./docs/spike/v1-dump-capture.md), which ends with an iOS dev primer (Xcode, Swift, SwiftUI, storage, networking, offline retries, installing on the phone).
+What it does, flow by flow: [design/specs/capture.md](./design/specs/capture.md). Why it is built this way: [design/spike/v1-dump-capture.md](./design/spike/v1-dump-capture.md), which ends with an iOS dev primer (Xcode, Swift, SwiftUI, storage, networking, offline retries, installing on the phone).
 
 ## Set up
 
@@ -96,6 +96,6 @@ ComposerView ──capture──▶ Outbox (DumpCore) ──save──▶ Applic
 ## Docs
 
 - [AGENTS.md](./AGENTS.md): the rules for working in this repository (agents and people).
-- [docs/specs/](./docs/specs/README.md): what each screen does.
-- [docs/spike/](./docs/spike/README.md): proposals for open questions, and the decisions they led to.
+- [design/specs/](./design/specs/README.md): what each screen does.
+- [design/spike/](./design/spike/README.md): proposals for open questions, and the decisions they led to.
 - [docs/tracker.md](./docs/tracker.md): what is still open.

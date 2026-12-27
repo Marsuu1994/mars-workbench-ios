@@ -2,7 +2,7 @@ import BackgroundTasks
 import UIKit
 
 /// The outbox's chances to send while the app isn't on screen
-/// (`docs/specs/capture.md` › Send).
+/// (`design/specs/capture.md` › Send).
 @MainActor
 enum BackgroundSync {
     /// Asks iOS for about 30 more seconds, so a flush started as the app
